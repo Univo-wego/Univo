@@ -8,6 +8,7 @@
 <title>UNIVO | الأدوات الطبية</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="extra.css">
+<link rel="stylesheet" href="search.css">
 </head>
 <body>
 <header class="top">
@@ -15,6 +16,13 @@
   <button id="cartBtn" class="cart-btn" type="button">السلة (<span id="cartCount">0</span>)</button>
 </header>
 <main>
+  <section class="search-wrap" id="searchBox">
+    <div class="search">
+      <input id="search" type="search" placeholder="ابحث عن منتج…" autocomplete="off" aria-label="ابحث عن منتج">
+      <button id="clearSearch" class="clear" type="button" hidden aria-label="مسح البحث">×</button>
+    </div>
+    <div id="suggest" class="suggest" hidden></div>
+  </section>
   <p id="status" class="status">جاري تحميل المنتجات…</p>
   <div id="grid" class="grid"></div>
 </main>
