@@ -7,11 +7,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>UNIVO | لوحة التحكم</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <section id="login" class="panel">
-  <img src="images/logo.png" alt="UNIVO" class="logo">
+  <img src="logo.png" alt="UNIVO" class="logo">
   <h1>دخول الأدمن</h1>
   <form id="loginForm" class="box" autocomplete="off">
     <input id="user" placeholder="اسم المستخدم" required autocomplete="username">
@@ -42,6 +42,7 @@
   <p id="msg" class="status"></p>
   <div id="list"></div>
 </section>
-<script src="assets/admin.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+// ===== إعدادات الأدمن =====
+const ADMIN_USER = 'drwego';
+const ADMIN_SALT = 'univo-admin-v1';
+// أول مرة تدخل صفحة الأدمن هيظهر هاش. انسخه وحطه بين العلامتين تحت
+const ADMIN_HASH = '';
