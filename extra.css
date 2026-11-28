@@ -1,22 +1,23 @@
 /* قسم التواصل */
-.contact{max-width:1040px;margin:0 auto;padding:28px clamp(16px,4vw,32px) 8px;text-align:center}
-.contact h2{margin:0 0 16px;font-size:1.3rem;color:var(--navy)}
-.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.contact-btn{display:inline-flex;align-items:center;justify-content:center;min-width:140px;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;color:#fff;box-shadow:0 10px 22px -12px rgba(15,35,71,.6);transition:transform .2s var(--ease),box-shadow .2s}
-.contact-btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(15,35,71,.7)}
+.contact{max-width:1040px;margin:0 auto;padding:18px clamp(16px,4vw,32px) 4px;text-align:center}
+.contact h2{margin:0 0 10px;font-size:.95rem;font-weight:700;color:var(--navy)}
+.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.contact-btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.82rem;font-weight:700;color:#fff;box-shadow:0 6px 14px -10px rgba(15,35,71,.6);transition:transform .2s var(--ease),box-shadow .2s}
+.contact-btn:hover{transform:translateY(-1px)}
 .contact-btn.wa{background:#1f9d55}
+.contact-btn.tg{background:#2a8fd0}
 .contact-btn.call{background:var(--navy)}
 .contact-btn.mail{background:var(--gold-ink)}
-.contact-num{margin:14px 0 0;color:var(--muted);font-size:.95rem;letter-spacing:.5px}
+.contact-num{margin:8px 0 0;font-size:.75rem;color:var(--muted);letter-spacing:.4px}
 
 /* الخصوصية وشروط الاستخدام */
-.legal{max-width:760px;margin:36px auto 0;padding:0 clamp(16px,4vw,32px) 40px}
-.legal details{margin-bottom:12px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.legal summary{padding:14px 18px;cursor:pointer;font-weight:700;color:var(--navy);list-style:none}
+.legal{max-width:640px;margin:22px auto 0;padding:0 clamp(16px,4vw,32px) 24px}
+.legal details{margin-bottom:8px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.legal summary{padding:9px 14px;cursor:pointer;font-size:.85rem;font-weight:700;color:var(--navy);list-style:none}
 .legal summary::-webkit-details-marker{display:none}
-.legal summary::after{content:"+";float:left;font-size:1.2rem;color:var(--gold-ink)}
+.legal summary::after{content:"+";float:left;font-size:1rem;color:var(--gold-ink)}
 .legal details[open] summary::after{content:"−"}
 .legal summary:hover{background:#faf8f2}
-.legal-body{padding:4px 18px 18px;color:var(--muted);font-size:.93rem;line-height:1.8}
-.legal-body ul{margin:0;padding-inline-start:20px}
-.copy{margin:20px 0 0;text-align:center;font-size:.85rem;color:var(--muted)}
+.legal-body{padding:2px 14px 12px;font-size:.78rem;line-height:1.6;color:var(--muted)}
+.legal-body ul{margin:0;padding-inline-start:18px}
+.copy{margin:12px 0 0;text-align:center;font-size:.7rem;color:var(--muted)}
