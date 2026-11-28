@@ -3,7 +3,7 @@ if (top !== self) top.location = self.location; // منع عرض الموقع د
 const WHATSAPP = '2001114011070';
 const PHONE = '+' + WHATSAPP;
 const EMAIL = 'aam967032@gmail.com';
-const TELEGRAM = 'https://t.me/+2001114011070';
+const TELEGRAM = 'https://t.me/@MohamedWageh00';
 const $ = id => document.getElementById(id);
 const money = n => Number(n).toLocaleString('en-US');
 const safeImage = p => (typeof p === 'string' && /^[A-Za-z0-9._-]+\.(jpg|png)$/.test(p) ? p : '');
