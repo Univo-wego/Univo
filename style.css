@@ -1,40 +1,104 @@
-:root{--navy:#14284b;--gold:#c9a24b;--gold-ink:#7a5c1e;--paper:#f6f4ef;--ink:#1b2436;--muted:#5d6678;--line:#e2dccd;--bad:#9b2c2c}
-[hidden]{display:none!important}
+/* UNIVO - تصميم المتجر والأدمن */
+:root{
+  --navy:#0f2347;
+  --navy-2:#1b3a6b;
+  --gold:#c9a24b;
+  --gold-2:#e8d08f;
+  --gold-ink:#7a5a1a;
+  --ivory:#f6f4ee;
+  --ink:#17202e;
+  --muted:#5e6777;
+  --line:#e3dccb;
+  --bad:#a1332a;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --shadow:0 1px 2px rgba(15,35,71,.06),0 10px 28px -14px rgba(15,35,71,.28);
+  --shadow-hover:0 2px 4px rgba(15,35,71,.08),0 22px 40px -18px rgba(15,35,71,.35);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--navy)}
-.logo{height:52px;width:auto}
-.cart-btn{background:transparent;color:#fff;border:1px solid var(--gold);border-radius:4px;padding:8px 12px}
-.primary{background:var(--gold);color:var(--navy);border:0;border-radius:4px;padding:10px 14px;font-weight:700}
-.primary:disabled{opacity:.5;cursor:not-allowed}
-.big{width:100%;padding:14px}
-.link{background:none;border:0;color:var(--navy);text-decoration:underline;padding:4px}
-.status{margin:16px;color:var(--muted)}
-.error{color:var(--bad)}
-.muted{color:var(--muted);font-size:.9em}
-main{max-width:960px;margin:0 auto;padding:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
-.card-body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{margin:0;font-size:1.05rem}
-.desc{margin:0;color:var(--muted);font-size:.9rem;flex:1}
-.price{margin:0;font-weight:700;color:var(--gold-ink)}
-.cart{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:560px;max-height:70vh;overflow:auto;background:#fff;border-top:3px solid var(--gold);padding:16px;box-shadow:0 -6px 24px rgba(20,40,75,.15)}
-.cart-head{display:flex;justify-content:space-between;align-items:center}
-.cart h2{margin:0;font-size:1.2rem}
-.total{font-size:1.1rem}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
-.row-info{display:flex;flex-direction:column;flex:1}
-.row button{padding:6px 10px;border:1px solid var(--navy);background:#fff;border-radius:4px;color:var(--navy)}
-.qty{display:flex;align-items:center;gap:6px}
-.qty-btn{width:32px;height:32px;padding:0;border:1px solid var(--navy)!important}
-.panel{max-width:520px;margin:0 auto;padding:16px}
-.panel h1{font-size:1.3rem;color:var(--navy)}
-.box{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:14px}
-input,textarea{padding:10px;border:1px solid #c9c2b0;border-radius:4px;background:#fff;width:100%}
-textarea{min-height:90px}
-label{display:flex;align-items:center;gap:6px}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--ivory);color:var(--ink);font:16px/1.7 "Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;transition:transform .15s var(--ease),background-color .2s,color .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+
+/* الهيدر */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,40px);background:var(--navy);box-shadow:0 8px 24px -16px rgba(0,0,0,.55)}
+.top::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);animation:draw 1.2s var(--ease) .35s forwards}
+.logo{height:54px;width:auto;padding:5px 10px;background:#fff;border-radius:10px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);animation:rise .8s var(--ease) both}
+.cart-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:#fff;font-weight:700}
+.cart-btn:hover{background:var(--gold);color:var(--navy)}
+
+/* المتجر */
+main{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,4vw,32px) 140px}
+main::before{content:"الأدوات المتاحة";display:block;margin-bottom:22px;font-size:1.6rem;font-weight:800;color:var(--navy);animation:rise .6s var(--ease) .1s both}
+.status{margin:14px 0;text-align:center;color:var(--muted);animation:fade .6s ease both}
+main > .status{margin:56px 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:clamp(14px,2.5vw,24px);animation:fade .7s ease .15s both}
+.card{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:contain;padding:14px;background:#fbfaf6;transition:transform .5s var(--ease)}
+.card:hover img{transform:scale(1.04)}
+.card-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:16px 18px 18px;border-top:1px solid var(--line)}
+.card h3{margin:0;font-size:1.08rem;line-height:1.5;color:var(--navy)}
+.desc{margin:0;flex:1;font-size:.9rem;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.price{margin:4px 0 6px;font-size:1.2rem;font-weight:800;color:var(--gold-ink)}
+.card .primary{width:100%}
+
+/* الأزرار */
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;box-shadow:0 8px 18px -10px rgba(15,35,71,.7)}
+.primary:hover{background:var(--navy-2);transform:translateY(-1px)}
+.primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.big{background:var(--gold);color:var(--navy);box-shadow:0 10px 24px -12px rgba(201,162,75,.95)}
+.big:hover{background:var(--gold-2);color:var(--navy)}
+.link{padding:6px 4px;border:0;background:none;color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+
+/* السلة */
+.cart{position:fixed;left:0;right:0;bottom:0;z-index:30;width:min(560px,100%);margin-inline:auto;max-height:72vh;overflow:auto;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -20px 50px -20px rgba(15,35,71,.45);animation:sheet .45s var(--ease) both}
+.cart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cart h2{margin:0;font-size:1.25rem;color:var(--navy)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row-info{display:flex;flex:1;flex-direction:column;min-width:0}
+.muted{color:var(--muted);font-size:.88rem}
+.qty{display:flex;align-items:center;gap:8px}
+.qty span{min-width:24px;text-align:center;font-weight:700}
+.qty-btn{width:34px;height:34px;padding:0;border:1px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font-size:1.1rem;line-height:1}
+.qty-btn:hover{background:var(--navy);color:#fff}
+.total{display:flex;align-items:center;justify-content:space-between;margin:14px 0}
+.total strong{font-size:1.3rem;color:var(--navy)}
+.cart .big{width:100%}
+
+/* لوحة الأدمن */
+.panel{max-width:520px;margin:0 auto;padding:clamp(24px,6vw,48px) 18px 60px;animation:rise .7s var(--ease) both}
+.panel h1{margin:12px 0 18px;font-size:1.45rem;color:var(--navy);text-align:center}
+#login .logo{display:block;height:76px;margin:0 auto}
+.box{display:flex;flex-direction:column;gap:12px;margin-bottom:16px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+input,textarea{width:100%;padding:12px 14px;border:1px solid #cfc6b1;border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--navy-2);box-shadow:0 0 0 4px rgba(201,162,75,.25)}
+textarea{min-height:100px;resize:vertical}
+input[type=file]{padding:10px;font-size:.92rem;color:var(--muted)}
+input[type=file]::file-selector-button{margin-inline-end:12px;padding:8px 14px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--navy)}
+label{display:grid;gap:6px;font-size:.92rem;color:var(--muted)}
+label:has(> input[type=checkbox]){display:flex;align-items:center;gap:10px;color:var(--ink)}
+#loginForm .primary,#productForm .primary{width:100%}
+.error{min-height:1.7em;margin:6px 0;text-align:center;color:var(--bad)}
+.panel .status{margin:12px 0;text-align:center}
+#list{display:flex;flex-direction:column;margin-top:20px}
+#list .row{margin-bottom:10px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;transition:transform .25s var(--ease),box-shadow .25s}
+#list .row:hover{transform:translateX(-3px);box-shadow:var(--shadow)}
+#list .row button{padding:7px 12px;border:1px solid var(--navy);border-radius:9px;background:#fff;color:var(--navy);font-size:.88rem;font-weight:600}
+#list .row button:hover{background:var(--navy);color:#fff}
+#list .row button:last-child{border-color:var(--bad);color:var(--bad)}
+#list .row button:last-child:hover{background:var(--bad);color:#fff}
+
+/* الحركات */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes sheet{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes draw{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      }
