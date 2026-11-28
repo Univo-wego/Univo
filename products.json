@@ -1,3 +1,12 @@
 {
-  "products": []
+  "products": [
+    {
+      "id": "92d429ed-c044-4835-bb11-e613ff739bae",
+      "name": "Taylor reflex hammer",
+      "description": "",
+      "price": 130,
+      "image": "p-1795825989358.jpg",
+      "active": true
+    }
+  ]
 }
