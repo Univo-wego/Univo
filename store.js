@@ -1,6 +1,9 @@
 if (top !== self) top.location = self.location; // منع عرض الموقع داخل إطار
 
 const WHATSAPP = '2001114011070';
+const PHONE = '+' + WHATSAPP;
+const EMAIL = 'aam967032@gmail.com';
+const TELEGRAM = 'https://t.me/+2001114011070';
 const $ = id => document.getElementById(id);
 const money = n => Number(n).toLocaleString('en-US');
 const safeImage = p => (typeof p === 'string' && /^[A-Za-z0-9._-]+\.(jpg|png)$/.test(p) ? p : '');
@@ -8,6 +11,16 @@ const safeImage = p => (typeof p === 'string' && /^[A-Za-z0-9._-]+\.(jpg|png)$/.
 let products = [];
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('univo_cart')) || {}; } catch (e) { cart = {}; }
+
+// تطبيع النص العربي: البحث ما يفرقش بين أ/إ/ا وة/ه وى/ي والتشكيل
+const norm = s => String(s || '')
+  .toLowerCase()
+  .replace(/[\u064B-\u065F\u0670]/g, '')
+  .replace(/[أإآ]/g, 'ا')
+  .replace(/ى/g, 'ي')
+  .replace(/ة/g, 'ه')
+  .replace(/\s+/g, ' ')
+  .trim();
 
 function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -23,6 +36,17 @@ function button(text, cls, onClick) {
   return b;
 }
 
+function linkBtn(text, cls, href) {
+  const a = el('a', 'contact-btn ' + cls, text);
+  a.href = href;
+  if (href.startsWith('http')) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+  return a;
+}
+
+// ===== السلة =====
 function setQty(id, qty) {
   qty = Math.max(0, Math.min(99, Math.floor(qty)));
   if (qty) cart[id] = qty; else delete cart[id];
@@ -36,10 +60,74 @@ function cartLines() {
     .map(p => ({ p, q: cart[p.id], sum: p.price * cart[p.id] }));
 }
 
-function render() {
+// ===== البحث =====
+function rank(p, q) {
+  const name = norm(p.name);
+  if (name.startsWith(q)) return 0;
+  if (name.split(' ').some(w => w.startsWith(q))) return 1;
+  if (name.includes(q)) return 2;
+  return 3;
+}
+
+function results(q) {
+  return products
+    .filter(p => p.active && (!q || q.split(' ').every(w => norm(p.name + ' ' + p.description).includes(w))))
+    .sort((a, b) => rank(a, q) - rank(b, q));
+}
+
+function notFound(term) {
+  const wrap = el('div', 'nf');
+  wrap.append(
+    el('p', 'nf-title', 'المنتج ده مش موجود حالياً'),
+    el('p', 'nf-text', 'سنضيف هذا المنتج قريباً، أو تواصل مع البائع مباشرة:')
+  );
+  const msg = encodeURIComponent('السلام عليكم، عايز أسأل عن: ' + term);
+  wrap.append(
+    linkBtn('واتساب', 'wa', `https://wa.me/${WHATSAPP}?text=${msg}`),
+    linkBtn('تيليجرام', 'tg', TELEGRAM),
+    linkBtn('اتصال', 'call', `tel:${PHONE}`),
+    linkBtn('إيميل', 'mail', `mailto:${EMAIL}?subject=${encodeURIComponent('استفسار عن منتج')}&body=${msg}`)
+  );
+  return wrap;
+}
+
+function hideSuggest() { $('suggest').hidden = true; }
+
+function renderSuggest() {
+  const raw = $('search').value;
+  const q = norm(raw);
+  const box = $('suggest');
+  box.replaceChildren();
+  $('clearSearch').hidden = !raw;
+  if (!q) { hideSuggest(); return; }
+  box.hidden = false;
+
+  const list = results(q);
+  if (!list.length) {
+    box.append(notFound(raw.trim()));
+    return;
+  }
+  list.slice(0, 5).forEach(p => {
+    const item = button('', 'suggest-item', () => {
+      $('search').value = p.name;
+      render();
+      hideSuggest();
+    });
+    const thumb = el('img');
+    if (p.image) thumb.src = p.image;
+    thumb.alt = '';
+    const info = el('span', 'suggest-info');
+    info.append(el('strong', '', p.name), el('span', 'muted', money(p.price) + ' جنيه'));
+    item.append(thumb, info);
+    box.append(item);
+  });
+}
+
+// ===== العرض =====
+function renderGrid(q) {
   const grid = $('grid');
   grid.replaceChildren();
-  products.filter(p => p.active).forEach(p => {
+  results(q).forEach(p => {
     const card = el('article', 'card');
     const img = el('img');
     if (p.image) img.src = p.image;
@@ -55,7 +143,9 @@ function render() {
     card.append(img, body);
     grid.append(card);
   });
+}
 
+function renderCart() {
   const lines = cartLines();
   const box = $('cartItems');
   box.replaceChildren();
@@ -81,6 +171,25 @@ function render() {
   $('checkout').disabled = !lines.length;
 }
 
+function render() {
+  renderGrid(norm($('search').value));
+  renderCart();
+}
+
+// ===== الأحداث =====
+$('search').oninput = () => { render(); renderSuggest(); };
+$('search').onfocus = () => renderSuggest();
+$('clearSearch').onclick = () => {
+  $('search').value = '';
+  render();
+  hideSuggest();
+  $('clearSearch').hidden = true;
+  $('search').focus();
+};
+document.addEventListener('click', e => {
+  if (!$('searchBox').contains(e.target)) hideSuggest();
+});
+
 $('cartBtn').onclick = () => { $('cart').hidden = false; };
 $('closeCart').onclick = () => { $('cart').hidden = true; };
 
@@ -95,6 +204,7 @@ $('checkout').onclick = () => {
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 };
 
+// ===== تحميل المنتجات =====
 fetch('products.json?t=' + Date.now(), { cache: 'no-store' })
   .then(r => { if (!r.ok) throw new Error('load'); return r.json(); })
   .then(data => {
