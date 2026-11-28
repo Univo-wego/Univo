@@ -1,6 +1,6 @@
 if (top !== self) top.location = self.location; // منع عرض الموقع داخل إطار
 
-const WHATSAPP = '2001114011070';
+const WHATSAPP = '201114011070';
 const PHONE = '+' + WHATSAPP;
 const EMAIL = 'aam967032@gmail.com';
 const TELEGRAM = 'https://t.me/@MohamedWageh00';
